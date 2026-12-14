@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { PageHeader } from '../components/PageHeader';
 import { WorkoutList } from '../components/WorkoutList';
 import { WorkoutStats } from '../components/WorkoutStats';
@@ -68,12 +69,19 @@ export function DashboardPage() {
           />
 
           <section className="highlight-box">
-            <h2>Ближайшие запланированные тренировки ({plannedWorkouts.length})</h2>
+            <div className="highlight-header">
+              <h2>Ближайшие запланированные тренировки ({plannedWorkouts.length})</h2>
+              <Link to="/schedule" className="text-link">
+                Открыть план на неделю →
+              </Link>
+            </div>
             <div className="planned-list">
               {plannedWorkouts.slice(0, 3).map((item) => (
                 <div key={item.id} className="planned-item">
                   <div>
-                    <strong>{item.title}</strong>
+                    <Link to={'/workouts/' + item.id} className="item-title-link">
+                      {item.title}
+                    </Link>
                     <span className="meta">
                       {item.date} • {item.category} • {item.durationMinutes} мин
                     </span>
@@ -87,10 +95,6 @@ export function DashboardPage() {
           <WorkoutList workouts={workouts} />
         </>
       )}
-
-      <footer className="footer">
-        FitLog • Учебный проект по React и TypeScript (Лабораторная работа №2)
-      </footer>
     </div>
   );
 }
